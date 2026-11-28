@@ -44,8 +44,7 @@
 
 ### Блок-схема алгоритма
 
-<img width="460" height="961" alt="Диаграмма без названия drawio (1)" src="https://github.com/user-attachments/assets/aac7f265-3ded-41c2-86c7-3e15bb55dfc9" />
-
+<img width="448" height="600" alt="bbbbb" src="https://github.com/user-attachments/assets/aeea3962-e67f-44a2-adcb-f7a81236d7fd" />
 
 ## 2. Контрольный пример: ручной расчёт
 
