@@ -113,7 +113,7 @@
 
 **Результат выполнения программы:**
 
-<img width="897" height="451" alt="image" src="https://github.com/user-attachments/assets/9f102c5c-f2bb-4456-af3d-18991b498b80" />
+<img width="448" height="225" alt="image" src="https://github.com/user-attachments/assets/9f102c5c-f2bb-4456-af3d-18991b498b80" />
 
 ## 5. Вывод
 
