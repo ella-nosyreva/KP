@@ -14,6 +14,7 @@ int main(void) {
     const char *filename = "telemetry.txt";
 
     setlocale(LC_ALL, "RUS");
+    setlocale(LC_NUMERIC, "C");
 
     printf("Программа контроля облачной инфраструктуры (вариант 21).\n");
     printf("Компоненты: NIC, HDD, SSD; параметры: k = %d, L = %.1f, D = %.1f.\n\n",
