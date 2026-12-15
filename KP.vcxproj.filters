@@ -18,5 +18,13 @@
     <ClCompile Include="KP.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="telemetry.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="telemetry.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
