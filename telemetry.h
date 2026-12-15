@@ -1,3 +1,5 @@
+#define _CRT_SECURE_NO_WARNINGS
+
 #ifndef TELEMETRY_H
 #define TELEMETRY_H
 
@@ -39,6 +41,3 @@ int check_component_state(const double *q, int n, int k);
 int find_problem_component(const int states[COMPONENTS], int count);
 
 #endif
-
-
-
