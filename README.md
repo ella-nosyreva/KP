@@ -76,9 +76,9 @@ X1 .. Xn  --->  f(Xn, Xn-1) [расчёт Q]  --->  CONTROL [проверка п
 
 <img width="543" height="736" alt="Диаграмма без названия drawio" src="https://github.com/user-attachments/assets/9a5f5cf1-b975-4cb2-9826-8fb357e9540f" />
 
-[`diagramma.drawio`](diagramma.drawio).
+[`Shema.drawio`](Shema.drawio).
 
-![Результат работы программы](output.png)
+![Результат работы программы]
 
 ---
 
