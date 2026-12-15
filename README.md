@@ -76,7 +76,9 @@ X1 .. Xn  --->  f(Xn, Xn-1) [расчёт Q]  --->  CONTROL [проверка п
 
 <img width="543" height="736" alt="Диаграмма без названия drawio" src="https://github.com/user-attachments/assets/9a5f5cf1-b975-4cb2-9826-8fb357e9540f" />
 
-[`Shema.drawio`](Shema.drawio).
+Код блок-схемы находится в файле: [`Shema.drawio`](Shema.drawio).
+
+Исходный код находится в файле: [`KP.c`](KP.c).
 
 ![Результат работы программы]
 
