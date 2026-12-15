@@ -1,6 +1,7 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include "telemetry.h"
 #include <stdio.h>
 #include <string.h>
-#include "telemetry.h"
 
 int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]) {
     FILE *file;
