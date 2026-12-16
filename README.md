@@ -55,6 +55,8 @@ $$\textstyle STATE = 1 \text{ (GROWTH)} \quad \text{при } Q_{N-2} < Q_{N-1} <
 
 $$\textstyle INCIDENT = 1 \quad \text{при } \sum_{j=1}^{M} STATE_j = 1; \qquad \textstyle INCIDENT = 0 \quad \text{в остальных случаях.}$$
 
+---
+
 ## 3. Алгоритм и блок-схемы
 
 ### Этапы развития программы 
