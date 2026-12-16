@@ -49,13 +49,11 @@ $$Q_i = 100 \cdot \frac{X_i - X_{i-3}}{X_{i-3}}, \quad i = 4, \dots, N$$
 
 - **Правило состояния компонента:** если последние $k$ значений $Q$ строго возрастают (и получено достаточно значений для окна $k = 3$), компоненту присваивается состояние **`УСТОЙЧИВЫЙ РОСТ`**, иначе — **`НОРМА`**.
 
-$$STATE = \begin{cases} 1 \text{ (GROWTH)}, & Q_{N-2} < Q_{N-1} < Q_N, \\ 0 \text{ (NORM)}, & \text{otherwise.} \end{cases}$$
+$$\textstyle STATE = 1 \text{ (GROWTH)} \quad \text{при } Q_{N-2} < Q_{N-1} < Q_N; \qquad \textstyle STATE = 0 \text{ (NORM)} \quad \text{в остальных случаях.}$$
 
 - **Правило регистрации инцидента:** инцидент фиксируется, если ровно один компонент находится в состоянии **`УСТОЙЧИВЫЙ РОСТ`**, а остальные компоненты — в состоянии **`НОРМА`**.
 
-$$INCIDENT = \begin{cases} 1, & \sum_{j=1}^{M} STATE_j = 1, \\ 0, & \text{otherwise.} \end{cases}$$
-
----
+$$\textstyle INCIDENT = 1 \quad \text{при } \sum_{j=1}^{M} STATE_j = 1; \qquad \textstyle INCIDENT = 0 \quad \text{в остальных случаях.}$$
 
 ## 3. Алгоритм и блок-схемы
 
