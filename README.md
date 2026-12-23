@@ -70,8 +70,7 @@ $$\textstyle INCIDENT = 1 \quad \text{при } \sum_{j=1}^{M} STATE_j = 1; \qqua
 ```text
 X1 .. Xn  --->  f(Xn, Xn-1) [расчёт Q]  --->  CONTROL [проверка правила k]  --->  STATE [НОРМА / УСТОЙЧИВЫЙ РОСТ]
 ```
-
-<img width="543" height="736" alt="Диаграмма без названия drawio" src="https://github.com/user-attachments/assets/9a5f5cf1-b975-4cb2-9826-8fb357e9540f" />
+<img width="543" height="736" alt="Диаграмма без названия drawio" src="https://github.com/user-attachments/assets/72138a9a-dd43-4612-92d4-02ffc6d30d98" />
 
 Код блок-схемы находится в файле: [`Shema.drawio`](Shema.drawio).
 
