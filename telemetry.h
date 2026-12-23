@@ -1,5 +1,3 @@
-#define _CRT_SECURE_NO_WARNINGS
-
 #ifndef TELEMETRY_H
 #define TELEMETRY_H
 
@@ -28,16 +26,23 @@ typedef struct {
 } ComponentSeries;
 
 typedef struct {
+    int invalid_lines;
+    int unknown_components;
+    int out_of_range;
+    int overflow_skipped;
+} ReadStats;
+
+typedef struct {
     int time;
     int type;
     int first;
     int second;
 } Incident;
 
-int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]);
-int find_component_index(const ComponentSeries series[COMPONENTS], const char *code);
-int calc_growth_rate(const double *x, double *q, int size, int k);
-int check_component_state(const double *q, int n, int k);
+int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS], ReadStats* stats);
+int find_component_index(const ComponentSeries series[COMPONENTS], const char* code);
+int calc_growth_rate(const double* x, double* q, int size, int k);
+int check_component_state(const double* q, int n, int k);
 int find_problem_component(const int states[COMPONENTS], int count);
 
 #endif

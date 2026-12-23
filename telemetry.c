@@ -1,10 +1,11 @@
 #define _CRT_SECURE_NO_WARNINGS
+
 #include "telemetry.h"
 #include <stdio.h>
 #include <string.h>
 
-int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]) {
-    FILE *file;
+int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS], ReadStats* stats) {
+    FILE* file;
     char code[TOKEN_LEN];
     int time_val;
     double x_val;
@@ -14,7 +15,14 @@ int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]
     int scan_res;
     int ch;
     int i;
-    const char *names[COMPONENTS] = {"NIC", "HDD", "SSD"};
+    const char* names[COMPONENTS] = { "NIC", "HDD", "SSD" };
+
+    if (stats != NULL) {
+        stats->invalid_lines = 0;
+        stats->unknown_components = 0;
+        stats->out_of_range = 0;
+        stats->overflow_skipped = 0;
+    }
 
     for (i = 0; i < COMPONENTS; i++) {
         snprintf(series[i].name, NAME_LEN, "%s", names[i]);
@@ -31,7 +39,9 @@ int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]
 
     while ((scan_res = fscanf(file, "%63s %d %lf", code, &time_val, &x_val)) != EOF) {
         if (scan_res != 3) {
-            printf("Предупреждение: некорректная запись в файле, остаток строки пропущен.\n");
+            if (stats != NULL) {
+                stats->invalid_lines++;
+            }
             while ((ch = fgetc(file)) != EOF && ch != '\n') {
             }
             continue;
@@ -39,19 +49,24 @@ int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]
 
         idx = find_component_index(series, code);
         if (idx < 0) {
-            printf("Предупреждение: неизвестный код компонента '%s' (t=%d) пропущен.\n",
-                   code, time_val);
+            if (stats != NULL) {
+                stats->unknown_components++;
+            }
             continue;
         }
 
         if (time_val <= 0 || x_val <= 0.0 || x_val > 100.0) {
-            printf("Предупреждение: значение вне допустимого диапазона для %s (t=%d, X=%.2f) пропущено.\n",
-                   code, time_val, x_val);
+            if (stats != NULL) {
+                stats->out_of_range++;
+            }
             continue;
         }
 
         if (series[idx].count >= MAX_SAMPLES) {
             overflow_flag = 1;
+            if (stats != NULL) {
+                stats->overflow_skipped++;
+            }
             continue;
         }
 
@@ -74,7 +89,7 @@ int read_telemetry_file(const char *filename, ComponentSeries series[COMPONENTS]
     return ERR_OK;
 }
 
-int find_component_index(const ComponentSeries series[COMPONENTS], const char *code) {
+int find_component_index(const ComponentSeries series[COMPONENTS], const char* code) {
     int i;
 
     for (i = 0; i < COMPONENTS; i++) {
@@ -86,7 +101,7 @@ int find_component_index(const ComponentSeries series[COMPONENTS], const char *c
     return -1;
 }
 
-int calc_growth_rate(const double *x, double *q, int size, int k) {
+int calc_growth_rate(const double* x, double* q, int size, int k) {
     int j;
     int count;
 
@@ -108,7 +123,7 @@ int calc_growth_rate(const double *x, double *q, int size, int k) {
     return count;
 }
 
-int check_component_state(const double *q, int n, int k) {
+int check_component_state(const double* q, int n, int k) {
     int j;
 
     if (q == NULL || k <= 0 || n < k) {
