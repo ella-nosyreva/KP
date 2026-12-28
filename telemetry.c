@@ -1,5 +1,4 @@
 #define _CRT_SECURE_NO_WARNINGS
-
 #include "telemetry.h"
 #include <stdio.h>
 #include <string.h>
@@ -10,8 +9,8 @@ int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS]
     int time_val;
     double x_val;
     int idx;
-    int valid_records;
-    int overflow_flag;
+    int valid_records = 0;
+    int overflow_flag = 0;
     int scan_res;
     int ch;
     int i;
@@ -33,9 +32,6 @@ int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS]
     if (file == NULL) {
         return ERR_OPEN_FILE;
     }
-
-    valid_records = 0;
-    overflow_flag = 0;
 
     while ((scan_res = fscanf(file, "%63s %d %lf", code, &time_val, &x_val)) != EOF) {
         if (scan_res != 3) {
@@ -81,82 +77,57 @@ int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS]
     if (valid_records == 0) {
         return ERR_EMPTY_FILE;
     }
-
-    if (overflow_flag) {
-        return ERR_OVERFLOW;
-    }
-
-    return ERR_OK;
+    return overflow_flag ? ERR_OVERFLOW : ERR_OK;
 }
 
 int find_component_index(const ComponentSeries series[COMPONENTS], const char* code) {
     int i;
-
     for (i = 0; i < COMPONENTS; i++) {
         if (strcmp(series[i].name, code) == 0) {
             return i;
         }
     }
-
     return -1;
 }
 
 int calc_growth_rate(const double* x, double* q, int size, int k) {
+    int count = 0;
     int j;
-    int count;
-
-    count = 0;
     if (x == NULL || q == NULL || k <= 0 || size <= k) {
         return 0;
     }
-
     for (j = k; j < size; j++) {
-        if (x[j - k] == 0.0) {
-            q[count] = 0.0;
-        }
-        else {
-            q[count] = PCT_SCALE * (x[j] - x[j - k]) / x[j - k];
-        }
+        q[count] = (x[j - k] == 0.0) ? 0.0 : PCT_SCALE * (x[j] - x[j - k]) / x[j - k];
         count++;
     }
-
     return count;
 }
 
-int check_component_state(const double* q, int n, int k) {
+int check_component_state(const double* q, int n, int k, double min_step) {
     int j;
-
     if (q == NULL || k <= 0 || n < k) {
         return STATE_NORMAL;
     }
-
     for (j = n - k + 1; j < n; j++) {
-        if (q[j] <= q[j - 1]) {
+        if (q[j] <= q[j - 1] || (q[j] - q[j - 1]) < min_step) {
             return STATE_NORMAL;
         }
     }
-
+    if (q[n - 1] < min_step) {
+        return STATE_NORMAL;
+    }
     return STATE_GROWTH;
 }
 
-int find_problem_component(const int states[COMPONENTS], int count) {
+int find_problem_component(const int states[COMPONENTS], const double q_last[COMPONENTS], int count, double min_amplitude) {
+    int problem_count = 0;
+    int problem_idx = -1;
     int i;
-    int problem_count;
-    int problem_idx;
-
-    problem_count = 0;
-    problem_idx = -1;
-
     for (i = 0; i < count; i++) {
-        if (states[i] == STATE_GROWTH) {
+        if (states[i] == STATE_GROWTH && q_last[i] >= min_amplitude) {
             problem_count++;
             problem_idx = i;
         }
     }
-
-    if (problem_count == 1) {
-        return problem_idx;
-    }
-
-    return -1;
+    return (problem_count == 1) ? problem_idx : -1;
 }

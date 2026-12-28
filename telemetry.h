@@ -5,6 +5,7 @@
 #define MAX_SAMPLES 64
 #define NAME_LEN 8
 #define TOKEN_LEN 64
+
 #define PARAM_K 3
 #define PARAM_L 1.0
 #define PARAM_D 10.0
@@ -42,7 +43,7 @@ typedef struct {
 int read_telemetry_file(const char* filename, ComponentSeries series[COMPONENTS], ReadStats* stats);
 int find_component_index(const ComponentSeries series[COMPONENTS], const char* code);
 int calc_growth_rate(const double* x, double* q, int size, int k);
-int check_component_state(const double* q, int n, int k);
-int find_problem_component(const int states[COMPONENTS], int count);
+int check_component_state(const double* q, int n, int k, double min_step);
+int find_problem_component(const int states[COMPONENTS], const double q_last[COMPONENTS], int count, double min_amplitude);
 
 #endif
